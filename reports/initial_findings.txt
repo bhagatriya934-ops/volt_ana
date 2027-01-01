@@ -1,0 +1,237 @@
+
+FINDING 01: THREE-WHEELER TELEMETRY AND STATION CAPACITY
+
+Dataset:
+station_hourly_status.csv + stations.csv
+
+Observation:
+- Stations with 0 three-wheeler slots have 100% missing
+  charged_3w_min readings.
+- Stations with 4 slots have 0.33% missing readings.
+- Stations with 6 slots have 0.73% missing readings.
+
+Interpretation:
+Missing readings at zero-capacity stations appear to be
+structurally not applicable rather than conventional missing data.
+
+Further investigation:
+Investigate the 3,648 missing readings at stations that
+have three-wheeler capacity.
+
+Data treatment:
+Do not automatically impute zero or delete these records.
+
+FINDING 02: MUMBAI HAS THE HIGHEST OUTAGE INTENSITY
+
+Dataset:
+station_hourly_status.csv + stations.csv
+
+Observation:
+- Mumbai recorded 7,080 total outage minutes.
+- Mumbai has 33.64 outage minutes per 1,000 station-hours.
+- Jaipur ranks second at 11.96.
+- Hyderabad has the lowest rate at 4.91.
+
+Interpretation:
+Mumbai has substantially higher recorded outage intensity
+than the other five cities, even after normalizing for
+the number of station-hour records.
+
+Recommended investigation:
+Examine whether Mumbai's outages are concentrated in
+specific stations, time periods, or station characteristics.
+
+Caution:
+This is an observed association. It does not establish
+the cause of Mumbai's higher outage intensity.
+
+FINDING 03: OUTAGES ARE CONCENTRATED IN NAVI MUMBAI
+
+Dataset:
+station_hourly_status.csv + stations.csv
+
+Observation:
+- Navi Mumbai has 3 stations and 2,400 outage minutes.
+- Its normalized outage intensity is 60.94 minutes
+  per 1,000 station-hours.
+- Andheri ranks second at 32.35.
+- Central and Thane have substantially lower rates.
+
+Interpretation:
+Navi Mumbai has the highest recorded outage intensity
+among Mumbai's four zones.
+
+Further investigation:
+Determine whether this pattern is driven by one
+or multiple stations.
+
+Caution:
+The zone has only three stations, and the observed
+association does not establish the cause of outages.
+
+FINDING 04: GEN3 STATIONS SHOW HIGHER OUTAGE INTENSITY
+
+Dataset:
+station_hourly_status.csv + stations.csv
+
+Observation:
+- Gen3: 45.25 outage minutes per 1,000 station-hours.
+- Gen2: 33.52 outage minutes per 1,000 station-hours.
+- Gen1: 29.71 outage minutes per 1,000 station-hours.
+
+Interpretation:
+Gen3 stations show the highest observed outage intensity
+within Mumbai.
+
+Caution:
+Only five Mumbai stations use Gen3 chargers.
+This comparison does not establish that charger
+generation causes outages.
+
+Further investigation:
+Compare station age, location and host type across
+charger generations.
+
+FINDING 05: OUTAGE INTENSITY VARIES BY HOST TYPE
+
+Dataset:
+station_hourly_status.csv + stations.csv
+
+Observation:
+- Mall parking: 47.39 outage minutes per 1,000 station-hours.
+- Kirana: 41.79.
+- Owned lot: 21.31.
+- Fuel retailer: 20.31.
+
+Interpretation:
+Mall parking and kirana-hosted stations show higher
+observed outage intensity within Mumbai.
+
+Caution:
+The comparison is based on a small number of stations
+per host category and does not establish causation.
+
+Further investigation:
+Examine whether host-type differences remain after
+accounting for zone and charger generation.
+
+FINDING 06: SWAP COMPLETION AND OUTCOME DISTRIBUTION
+
+Dataset:
+swap_events.csv
+
+Total records:
+3,877,013
+
+Observation:
+- Completed swaps: 3,645,809 (94.04%).
+- Failed due to no charged battery: 134,389 (3.47%).
+- Abandoned queues: 68,533 (1.77%).
+- Rider cancellations: 16,712 (0.43%).
+- System errors: 11,570 (0.30%).
+
+Interpretation:
+The network records a 94.04% swap completion share.
+The largest non-completion category is lack of a
+charged battery.
+
+Business implication:
+Battery availability deserves further investigation.
+
+Caution:
+Non-completed events include different categories.
+They should not all be treated as technical failures.
+
+FINDING 07: CITY-LEVEL BATTERY AVAILABILITY
+
+Dataset:
+swap_events.csv + stations.csv
+
+Observation:
+- Jaipur has the highest battery-related failure share: 4.78%.
+- Delhi NCR follows at 4.41%.
+- Mumbai has the lowest share: 2.42%.
+
+Interpretation:
+Battery-related non-completion events are not evenly
+distributed across cities.
+
+Business implication:
+Jaipur and Delhi NCR deserve closer investigation
+into battery availability.
+
+Caution:
+These percentages represent the share of all recorded
+swap events, not necessarily the failure rate per
+unique rider or per attempted transaction.
+
+FINDING 08: JAIPUR STATION-LEVEL BATTERY FAILURES
+
+Dataset:
+swap_events.csv + stations.csv
+
+Observation:
+- STN-JAI-141 has the highest observed failure share: 5.43%.
+- The top 10 stations have failure shares between 4.95% and 5.43%.
+- These stations are concentrated in Malviya Nagar
+  and Vaishali.
+- The remaining eight stations have lower failure shares.
+
+Interpretation:
+Battery-related failures show a noticeable
+station-level and geographical concentration.
+
+Business implication:
+Investigate battery inventory, charging operations,
+and demand patterns in Malviya Nagar and Vaishali.
+
+Caution:
+This is an observed association, not proof that
+location or station type causes failures.
+
+FINDING 09: JAIPUR BATTERY FAILURES BY LOCATION TYPE
+
+Dataset:
+swap_events.csv + stations.csv
+
+Observation:
+- Transit hubs: 5.35% (1 station).
+- Commercial hubs: 5.26% (7 stations).
+- Markets: 4.83% (4 stations).
+- Highway fuel pumps: 3.21% (3 stations).
+- Residential: 3.01% (3 stations).
+
+Interpretation:
+Commercial hubs show a relatively high battery-related
+failure share across multiple stations.
+
+Business implication:
+Investigate battery inventory and charging demand
+at commercial hubs in Jaipur.
+
+Caution:
+Location type is an association, not an established cause.
+The transit hub result represents only one station.
+
+FINDING 10: TIME-OF-DAY PATTERN IN BATTERY FAILURES
+
+Dataset:
+swap_events.csv
+
+Observation:
+- Failure share peaks at 22:00 (3.95%).
+- 19:00–22:00 consistently show elevated failure shares.
+- The lowest observed share is at 03:00 (2.82%).
+
+Interpretation:
+Battery-related failures are more frequent during
+the evening hours in the overall dataset.
+
+Business implication:
+Investigate evening battery inventory and replenishment
+requirements.
+
+Caution:
+The overall hourly pattern does not establish the
+same pattern in every city.
+
