@@ -1,0 +1,17 @@
+# Python environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw datasets
+*.csv
+*.csv.gz
+*.xlsx
+
+# Private configuration
+.env
