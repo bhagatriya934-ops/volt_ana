@@ -23,3 +23,16 @@ for file in files:
     print(result.to_string(index=False))
 
 con.close()
+import duckdb
+
+con = duckdb.connect()
+
+result = con.execute("""
+    DESCRIBE
+    SELECT *
+    FROM read_csv_auto('data/raw/batteries.csv')
+""").fetchdf()
+
+print(result.to_string(index=False))
+
+con.close()

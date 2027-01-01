@@ -235,3 +235,313 @@ Caution:
 The overall hourly pattern does not establish the
 same pattern in every city.
 
+FINDING 08: CITY-LEVEL SWAP FAILURE REASONS
+
+Observation:
+- Failed attempts due to no charged battery are the
+  largest failure category in every city.
+- This category accounts for 54.44% to 60.89% of
+  unsuccessful events.
+- Abandoned queues account for approximately 29-30%.
+- Mumbai has a higher share of rider cancellations
+  compared with the other cities.
+
+Interpretation:
+Battery availability appears to be a major operational
+challenge across the network.
+
+Further investigation:
+Compare battery availability, station inventory,
+charging activity and swap failures.
+FINDING 09: BATTERY AVAILABILITY AND SWAP FAILURES
+
+Observation:
+- Very low charged battery availability (0-2):
+  7.94% failure rate.
+- Low availability (3-5): 6.05%.
+- Moderate availability (6-10): 5.73%.
+- High availability (above 10): 5.39%.
+
+Interpretation:
+Lower charged battery availability is associated with
+higher unsuccessful swap rates.
+
+Limitation:
+This analysis uses minimum hourly 2W battery readings
+as an availability indicator. It does not establish
+causation or represent all battery types.
+FINDING 10: CITY-SPECIFIC BATTERY AVAILABILITY PATTERNS
+
+Observation:
+- Jaipur: 11.03% failure rate at very low availability.
+- Delhi NCR: 9.85%.
+- Hyderabad: 8.37%.
+- Pune: 5.21%.
+- Bengaluru: 4.62%.
+- Mumbai: 4.60%.
+
+Interpretation:
+Battery availability has a stronger observed relationship
+with swap failures in Jaipur, Delhi NCR and Hyderabad.
+
+Recommendation to investigate:
+Prioritize inventory planning and battery redistribution
+analysis in Jaipur, Delhi NCR and Hyderabad.
+
+Limitation:
+The comparison is observational and does not establish
+causation.
+FINDING 11: QUEUE WAITING TIME AND ABANDONMENT
+
+Observation:
+- Abandonment rate above 10 minutes: 28.01%.
+- Abandonment rate at 5-10 minutes: 3.16%.
+- Abandonment rate at 3-5 minutes: 0.14%.
+- Abandonment is almost zero in shorter waiting groups.
+
+Interpretation:
+Long queue waiting times are strongly associated
+with queue abandonment.
+
+Recommendation:
+Investigate queue management, battery replenishment
+and peak-hour inventory planning.
+
+Limitation:
+The observed association does not establish causation.
+Waiting-time recording should be validated.
+FINDING 12: WAITING TIME VALIDATION BY EVENT TYPE
+
+Observation:
+- Abandoned queues: 702.56 seconds average wait.
+- Completed swaps: 243.72 seconds average wait.
+- Abandoned queue median wait: 648 seconds.
+- Completed swap median wait: 209 seconds.
+
+Interpretation:
+Abandoned queue events have approximately 2.9 times
+the average waiting time of completed swaps.
+
+Conclusion:
+The relationship between long waiting times and
+queue abandonment is supported by event-level data.
+
+Limitation:
+This is an observational comparison.
+FINDING 14: EVENING DEMAND AND SWAP FAILURE RATES
+
+Observation:
+- Highest demand occurs around 7-8 PM.
+- Failure rates rise to 6.56%-6.65% during 7-10 PM.
+- The highest hourly failure rate is 6.65% at 9 PM.
+- The lowest is 5.10% at 4 AM.
+
+Interpretation:
+Evening peak demand coincides with elevated
+unsuccessful swap rates.
+
+Recommendation:
+Investigate peak-hour battery replenishment,
+staffing and inventory distribution.
+
+Limitation:
+Hourly association does not establish causation.
+FINDING 15: WEEKDAY VS WEEKEND SWAP PERFORMANCE
+
+Observation:
+- Weekday failure rate: 5.95%.
+- Weekend failure rate: 5.99%.
+- Difference: 0.04 percentage points.
+
+Interpretation:
+Overall swap failure rates are nearly identical
+between weekdays and weekends.
+
+Recommendation:
+Focus operational investigation on specific peak
+hours and city-level patterns rather than assuming
+weekends are inherently more problematic.
+
+Limitation:
+Counts are aggregated across the full observation
+period, not normalized by individual days.
+FINDING 16: INCOMING BATTERY HEALTH AND SWAP FAILURES
+
+Observation:
+- SOH 60-69%: 10.31% failure rate.
+- SOH below 60%: 10.12%.
+- SOH 70-79%: 5.83%.
+- SOH 80-89%: 4.66%.
+- SOH 90% and above: 5.27%.
+
+Interpretation:
+Lower incoming battery SOH groups show higher
+observed failure rates, particularly below 70%.
+
+Limitation:
+The relationship is not perfectly linear.
+All 28,282 records with missing SOH are unsuccessful.
+Missing SOH may be associated with event type or
+recording practices. This requires investigation
+before drawing conclusions.
+FINDING 16: SOH MISSINGNESS IS EVENT-TYPE DEPENDENT
+
+Observation:
+- All 16,712 cancelled_by_rider events have missing SOH.
+- All 11,570 failed_system_error events have missing SOH.
+- The other three event types have no missing SOH.
+
+Interpretation:
+Missing SOH is structurally associated with particular
+event types. It should not be treated as a battery-health
+category or automatically imputed.
+
+Additional observation:
+Measured SOH groups below 70% show higher observed
+failure rates than groups above 70%.
+
+Limitation:
+The relationship between SOH and unsuccessful events
+is observational. Missing SOH may reflect event-recording
+logic rather than battery condition.
+FINDING 18: BATTERY HEALTH AND SWAP OUTCOMES
+
+Observation:
+- Below 60% SOH: 10.12% unsuccessful-event rate.
+- 60-69% SOH: 10.31%.
+- 70-79% SOH: 5.83%.
+- 80-89% SOH: 4.66%.
+- 90%+ SOH: 5.27%.
+
+Interpretation:
+Events with incoming battery SOH below 70% have
+substantially higher unsuccessful-event rates.
+
+Recommendation:
+Investigate battery-health monitoring and maintenance
+thresholds, particularly for batteries in the 60-69%
+SOH range.
+
+Limitation:
+This is an observational association. Incoming battery
+health does not necessarily explain outgoing battery
+availability failures or queue abandonment.
+FINDING 19: CITY-LEVEL VARIATION IN SOH AND FAILURE RATES
+
+Observation:
+The 60-69% SOH failure rate compared with the
+80-89% SOH failure rate:
+
+Jaipur:     12.63% vs 6.36%
+Delhi NCR:  11.83% vs 6.07%
+Hyderabad:  10.65% vs 5.47%
+Bengaluru:   3.95% vs 3.57%
+Pune:        4.69% vs 4.04%
+Mumbai:      3.18% vs 3.43%
+
+Interpretation:
+The association between incoming battery SOH and
+unsuccessful events varies considerably across cities.
+
+Recommendation:
+Prioritize further battery-health and operational
+investigation in Jaipur, Delhi NCR and Hyderabad.
+
+Limitation:
+These are observational comparisons. City-level
+differences may reflect other operational factors.
+FINDING 20: BATTERY FLEET RETIREMENT
+
+Observation:
+- Total batteries: 6,500
+- Active batteries: 5,062
+- Retired batteries: 1,438
+- Retirement percentage: 22.12%
+
+Interpretation:
+22.12% of the recorded battery fleet is marked
+as retired.
+
+Limitation:
+This is a proportion of the fleet, not an annual
+retirement rate. It does not establish why batteries
+were retired.
+FINDING 21: BATTERY RETIREMENT REASONS
+
+Observation:
+- 1,438 batteries are marked as end_of_life.
+- All retired batteries have this same recorded reason.
+- No other retirement reason appears in the dataset.
+
+Interpretation:
+The recorded battery retirement classification is
+uniformly end_of_life.
+
+Limitation:
+The dataset does not provide further detail about
+the underlying technical condition or reason for
+each retirement.
+FINDING 22: RETIREMENT DATE CONCENTRATION
+
+Observation:
+- All 1,438 retired batteries have retirement_date
+  equal to 2025-06-15.
+- Retired battery average current SOH: 60.82%.
+- Active battery average current SOH: 81.10%.
+- Initial SOH averages are nearly identical:
+  99.20% retired vs 99.19% active.
+
+Interpretation:
+Retirement records appear highly concentrated on a
+single date. Retired batteries also have substantially
+lower recorded current SOH.
+
+Limitation:
+The common retirement date may represent a batch
+administrative update or dataset convention. It does
+not establish the actual physical retirement dates.
+FINDING 23: RETIREMENT CONCENTRATION IN THREE
+KYRON MANUFACTURING LOTS
+
+Observation:
+- All 1,438 retired batteries belong to supplier Kyron.
+- KY-2407: 476 of 480 retired (99.17%).
+- KY-2408: 489 of 500 retired (97.80%).
+- KY-2409: 473 of 481 retired (98.34%).
+- Combined: 1,438 of 1,461 retired (98.43%).
+
+Interpretation:
+Retirement is extremely concentrated in three
+specific manufacturing lots.
+
+Recommendation:
+Investigate these lots through supplier quality
+records, manufacturing history and battery
+performance monitoring.
+
+Limitation:
+This association does not establish a supplier defect.
+Lot age, usage, operating conditions and retirement
+recording practices require further validation.
+FINDING 24: SUPPLIER-LEVEL BATTERY RETIREMENT PATTERN
+
+Observation:
+- Kyron: 1,438 of 1,638 batteries retired (87.79%).
+- Amptek: 0 of 1,307 retired.
+- Cellora: 0 of 3,555 retired.
+- All Kyron retirements are concentrated in lots
+  KY-2407, KY-2408 and KY-2409.
+
+Interpretation:
+A substantial retirement concentration exists in
+specific Kyron manufacturing lots.
+
+Recommendation:
+Prioritize investigation of the three affected lots.
+Review supplier quality records and battery operating
+history before making supplier-wide decisions.
+
+Limitation:
+Retirement records alone do not establish a defect.
+Differences in battery age, usage, commissioning,
+and retirement-recording practices may influence results.
