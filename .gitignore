@@ -15,3 +15,5 @@ __pycache__/
 
 # Private configuration
 .env
+# Dataset files
+data/
