@@ -545,3 +545,32 @@ Limitation:
 Retirement records alone do not establish a defect.
 Differences in battery age, usage, commissioning,
 and retirement-recording practices may influence results.
+FINDING 26: RIDER ACTIVITY RECENCY
+
+Observation:
+- 20,000 registered riders.
+- 12,012 (60.06%) last completed a swap in June 2025.
+- 1,174 (5.87%) last completed a swap in May.
+- 777 (3.89%) last completed a swap in April.
+- 5,985 (29.93%) last completed a swap before April.
+- 52 (0.26%) never completed a swap.
+
+Interpretation:
+Approximately 39.68% of registered riders had no
+completed swap during April-June 2025.
+
+Limitation:
+This is a recency measure, not a confirmed churn rate.
+Seasonality and individual usage patterns are unknown.
+Finding 28. Swap-event data covers January 2024 to June 2025, while rider registrations begin in March 2023.
+
+Finding 29. First-30-day activation cannot be reliably compared for pre-January-2024 rider cohorts because their earlier swap history is unavailable.
+**Finding 30. Monthly rider retention**
+
+Monthly next-month retention remained relatively stable, ranging from 89.17% to 92.78% between January 2024 and May 2025. The active rider base increased from 4,183 in January 2024 to 11,628 in May 2025. June 2025 retention is unavailable because July activity is outside the dataset's coverage.
+**Finding 31. Rider retention by city**
+
+After standardising city names, next-month rider retention ranged from 90.65% in Jaipur to 92.07% in Mumbai. Retention was relatively consistent across all six cities, with a maximum difference of 1.42 percentage points.
+**Finding 32. Rider retention by signup channel**
+
+Next-month retention was consistent across acquisition channels, ranging from 91.22% for partner onboarding to 91.79% for app-store signups. The small difference of 0.57 percentage points suggests no major retention advantage for any single channel in this analysis.
